@@ -1,0 +1,13 @@
+# Ambientes Virtuais do Python
+venv/
+env/
+
+# Arquivos compilados (lixo de execução)
+__pycache__/
+*.pyc
+
+# Banco de dados local (Nunca suba a base local para o GitHub por segurança)
+db.sqlite3
+
+# Arquivos de configuração de chaves/senhas
+.env
