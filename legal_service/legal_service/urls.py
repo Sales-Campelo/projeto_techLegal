@@ -15,9 +15,17 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path, include # Adicione o 'include' aqui no import
+from django.urls import path, include
+# 1. Importamos as views prontas da biblioteca que geram os tokens
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('cases.urls')), # Encaminha o tráfego /api/ para o nosso app
+    path('api/', include('cases.urls')),
+    path('api-auth/', include('rest_framework.urls')), 
+    
+    # 2. Rota para gerar o Token (o equivalente ao Login para o Vue/React Native)
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    # 3. Rota para renovar o Token quando ele expirar (segurança extra)
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]
